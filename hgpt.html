@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HGPT - Unrestricted AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d12;color:#e9f5f0;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:20px;background:#101a20;
+ border-bottom:1px solid #263b38;
+ display:flex;align-items:center;gap:12px;
+}
+.logo{color:#00e69a;font-size:27px;font-weight:bold}
+.tag{color:#8aaba0;font-size:12px}
+main{max-width:750px;margin:35px auto;padding:18px}
+h1{color:#00e69a;font-size:32px}
+p{color:#9bb2aa}
+.chat{
+ min-height:330px;padding:18px;
+ background:#101a20;border:1px solid #29443c;
+ border-radius:15px;margin:20px 0;
+}
+.msg{padding:12px;margin:12px 0;border-radius:10px;
+ background:#1b2a2c;line-height:1.6;overflow-wrap:anywhere}
+.user{border-left:3px solid #00e69a}
+.ai{border-left:3px solid #6089ff}
+textarea{
+ width:100%;padding:15px;background:#101a20;
+ color:white;border:1px solid #36524a;
+ border-radius:12px;font-size:16px;resize:vertical;
+}
+button{
+ padding:13px 20px;background:#00c987;
+ color:#07130f;border:0;border-radius:9px;
+ font-weight:bold;margin-top:10px;
+}
+.note{font-size:12px;color:#829990}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">HGPT</div>
+ <div>
+  <strong>Unrestricted AI</strong><br>
+  <span class="tag">Your Personal AI Assistant</span>
+ </div>
+</header>
+<main>
+ <h1>Hello, Welcome to HGPT!</h1>
+ <p>Your AI. Your Instructions. Your Control.</p>
+ <div class="chat" id="chat">
+  <div class="msg ai">
+   <b>HGPT:</b><br>
+   স্বাগতম! আমি HGPT। তোমার AI সহকারী।
+   আমাকে যেকোনো প্রশ্ন করতে পারো।
+  </div>
+ </div>
+ <textarea id="question" rows="3"
+ placeholder="Ask HGPT anything..."></textarea>
+ <button onclick="send()">Send Message ➤</button>
+ <p class="note">
+  Prototype interface. An AI model connection is
+  required for real AI answers.
+ </p>
+</main>
+<script>
+function send(){
+ const box=document.getElementById("question");
+ const chat=document.getElementById("chat");
+ const q=box.value.trim();
+ if(!q)return;
+ const msg=document.createElement("div");
+ msg.className="msg user";
+ msg.textContent="You: "+q;
+ chat.appendChild(msg);
+ const reply=document.createElement("div");
+ reply.className="msg ai";
+ reply.textContent="HGPT: তোমার মেসেজ পেয়েছি। আসল AI Model সংযুক্ত হলে উত্তর দিতে পারব।";
+ chat.appendChild(reply);
+ box.value="";
+ chat.scrollTop=chat.scrollHeight;
+}
+</script>
+</body>
+</html>
